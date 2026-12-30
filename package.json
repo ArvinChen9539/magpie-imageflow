@@ -1,0 +1,57 @@
+{
+  "name": "magpie-imageflow",
+  "private": true,
+  "type": "module",
+  "version": "0.4.0",
+  "repository": "github:ArvinChen9539/magpie-imageflow",
+  "homepage": "https://github.com/ArvinChen9539/magpie-imageflow#readme",
+  "bugs": "https://github.com/ArvinChen9539/magpie-imageflow/issues",
+  "description": "Image traffic, prompt cache analysis and opt-in image optimization for Magpie",
+  "keywords": [
+    "magpie-plugin",
+    "magpie",
+    "magpie-page",
+    "magpie-middleware"
+  ],
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  },
+  "files": [
+    "lib/codec.mjs",
+    "lib/engine.mjs",
+    "lib/impact.mjs",
+    "lib/policy.mjs",
+    "lib/protocol.mjs",
+    "lib/resize.py",
+    "lib/store.mjs",
+    "visionflow.hooks.mjs",
+    "page/index.html",
+    "page/i18n.js",
+    "page/app.js",
+    "page/style.css",
+    "page/icon.svg"
+  ],
+  "magpie": {
+    "name": "ImageFlow",
+    "hooks": "./visionflow.hooks.mjs",
+    "page": {
+      "title": "ImageFlow",
+      "titles": {
+        "zh": "图片流量助手",
+        "en": "ImageFlow"
+      },
+      "file": "page/index.html",
+      "icon": "page/icon.svg"
+    },
+    "summary": {
+      "zh": "统计图片张数、体积与流量，模拟并按需优化历史图片。默认仅观察。",
+      "en": "Measure image counts, size and traffic, with optional optimization. Observe by default."
+    },
+    "options": {
+      "mode": "observe",
+      "preset": "code",
+      "compress": false,
+      "gatewayTimeoutMs": 5000
+    }
+  }
+}

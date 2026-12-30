@@ -1,0 +1,11 @@
+node_modules/
+*.sqlite*
+page/metrics.js
+page/originals/
+page/*.tmp
+__pycache__/
+*.pyc
+.test-data/
+.DS_Store
+dist/
+*.tgz

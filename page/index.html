@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title data-i18n="title">ImageFlow</title>
+  <link rel="icon" href="icon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="wrap mast">
+      <div class="brand"><img src="icon.svg" width="38" height="38" alt=""><span data-i18n="brand"></span></div>
+      <span id="modeBadge" class="badge" data-i18n="connecting"></span>
+      <div class="spacer"></div>
+      <span id="updated" class="muted"></span>
+    </div>
+    <nav class="wrap" data-aria-label="nav">
+      <button data-view="overview" aria-current="page"><span data-i18n="home"></span></button>
+      <button data-view="impact"><span data-i18n="impact"></span></button>
+      <button data-view="simulation"><span data-i18n="simulation"></span></button>
+      <button data-view="settings"><span data-i18n="settings"></span></button>
+    </nav>
+  </header>
+  <main class="wrap">
+    <div id="connection" class="notice" role="status"><span data-i18n="waiting"></span></div>
+    <div id="dataWarning" class="notice warn" hidden></div>
+    <div class="heading row">
+      <div><h1 id="title" data-i18n="overview"></h1><div class="muted" id="subtitle"></div></div>
+      <div class="row tools">
+        <div id="range" class="segment" data-aria-label="range" role="group">
+          <button data-days="1" data-i18n="today"></button><button data-days="7" aria-pressed="true" data-i18n="week"></button><button data-days="30" data-i18n="month"></button>
+        </div>
+        <button id="refresh"><span data-i18n="refresh"></span></button>
+      </div>
+    </div>
+    <section id="filterBar" data-aria-label="filters" class="row">
+      <div id="filters" class="row"></div>
+      <button id="reset" class="link" data-i18n="reset"></button>
+      <span class="spacer"></span><span id="sample" class="muted"></span>
+    </section>
+    <section id="overview"></section>
+    <section id="impact" hidden></section>
+    <section id="simulation" hidden></section>
+    <section id="settings" hidden>
+      <form id="options">
+        <fieldset id="editable" disabled>
+          <div class="columns">
+            <div class="stack">
+              <article>
+                <h2 data-i18n="mode"></h2>
+                <div class="choices">
+                  <label><input type="radio" name="mode" value="observe"><span data-i18n="observe"></span><small data-i18n="observeHint"></small></label>
+                  <label><input type="radio" name="mode" value="enforce"><span data-i18n="enforce"></span><small data-i18n="enforceHint"></small></label>
+                </div>
+                <label class="check"><input type="checkbox" name="compress"><span data-i18n="compress"></span></label>
+                <p data-i18n="compressHint"></p>
+                <label class="check" id="designOption" hidden><input type="checkbox" name="compressDesign"><span data-i18n="designOptIn"></span></label>
+                <div id="measureOption">
+                  <label class="check"><input type="checkbox" name="measure" aria-describedby="measureHint"><span data-i18n="measure"></span></label>
+                  <p id="measureHint" data-i18n="measureHint"></p>
+                </div>
+                <div class="sectionTitle"><h2 data-i18n="defaultPolicy"></h2></div>
+                <div id="presets" class="choices"></div>
+                  <p id="presetInfo"></p>
+                <div id="custom" hidden>
+                  <div class="sectionTitle"><h3 data-i18n="parameters"></h3></div>
+                  <div id="parameters" class="fields"></div>
+                  <p data-i18n="limitsHint"></p>
+                </div>
+              </article>
+            </div>
+            <div class="stack">
+              <article>
+                <h2 data-i18n="overrides"></h2>
+                <p data-i18n="overrideHint"></p>
+                <div id="rules"></div>
+                <div class="row ruleAdd">
+                  <input id="ruleKey" type="text" data-placeholder="prefix" data-aria-label="prefix" list="suggestions" autocomplete="off">
+                  <datalist id="suggestions"></datalist>
+                  <select id="rulePreset" data-aria-label="choose"></select>
+                  <button type="button" id="addRule" data-i18n="add"></button>
+                </div>
+                <p id="ruleError" class="error" role="status"></p>
+              </article>
+              <article>
+                <h2 data-i18n="stats"></h2>
+                <p data-i18n="privacy"></p>
+                <button type="button" id="clear" class="danger" data-i18n="clear"></button>
+                <div id="clearPrompt" hidden><p data-i18n="confirmClear"></p><div class="row"><button type="button" id="cancelClear" data-i18n="cancel"></button><button type="button" id="doClear" class="danger" data-i18n="confirm"></button></div></div>
+                <p id="clearState"></p>
+              </article>
+            </div>
+          </div>
+          <div class="savebar row"><span id="dirty"></span><span class="spacer"></span><button id="discard" type="button" data-i18n="discard"></button><button class="primary" id="save" type="button" data-i18n="save"></button></div>
+        </fieldset>
+      </form>
+    </section>
+    <footer data-i18n="footer"></footer>
+  </main>
+  <div id="toast" role="status" hidden></div>
+  <script src="_magpie/bridge.js"></script>
+  <script src="metrics.js"></script>
+  <script src="i18n.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

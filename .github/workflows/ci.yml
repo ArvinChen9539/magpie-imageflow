@@ -1,0 +1,79 @@
+name: CI and release
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
+        with:
+          bun-version: '1.5.0'
+      - run: python -m pip install Pillow==12.2.0
+      - run: node --check page/i18n.js
+      - run: node --check page/app.js
+      - run: npm test
+      - run: bun test tests
+      - run: python scripts/package.py
+      - name: Load the packaged hooks
+        shell: bash
+        run: |
+          python -m zipfile -e dist/*.zip dist/check
+          node dist/check/magpie-imageflow/visionflow.hooks.mjs
+          bun dist/check/magpie-imageflow/visionflow.hooks.mjs
+
+  release:
+    needs: test
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    concurrency: imageflow-release
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: python3 scripts/package.py
+      - name: Publish a new version only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          version=$(jq -r .version package.json)
+          tag="v$version"
+          head=$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)
+          if [[ "$head" != "$GITHUB_SHA" ]]; then
+            echo 'A newer commit is on main; skipping this run.'
+            exit 0
+          fi
+          refs=$(gh api "repos/$GITHUB_REPOSITORY/git/matching-refs/tags/$tag" --jq '.[].ref')
+          if grep -Fxq "refs/tags/$tag" <<< "$refs"; then
+            echo "$tag already exists; leaving it untouched."
+            exit 0
+          fi
+          gh release create "$tag" dist/*.zip dist/*.zip.sha256 \
+            --target "$GITHUB_SHA" --title "ImageFlow $tag" --generate-notes \
+            --notes "[Installation](https://github.com/$GITHUB_REPOSITORY/blob/$tag/README.md#installation) · [中文说明](https://github.com/$GITHUB_REPOSITORY/blob/$tag/README.zh-CN.md)"
