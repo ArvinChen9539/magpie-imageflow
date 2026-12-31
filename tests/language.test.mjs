@@ -7,6 +7,22 @@ const read = file => readFileSync(new URL('../' + file, import.meta.url), 'utf8'
 const english = globalThis.imageFlowLabels('en-US')
 const chinese = globalThis.imageFlowLabels('zh-CN')
 
+test('Magpie Discover has a matching icon and searchable summaries in both languages', () => {
+  const { magpie } = JSON.parse(read('package.json'))
+  const terms = {
+    zh: [magpie.page.titles.zh, '图片流量', '图片压缩', '提示词缓存'],
+    en: ['image traffic', 'image compression', 'prompt cache']
+  }
+  for (const [language, keywords] of Object.entries(terms)) {
+    const summary = magpie.summary[language]
+    assert.ok(Buffer.byteLength(summary) <= 300)
+    assert.doesNotMatch(summary, /[\p{Cc}\p{Cf}]/u)
+    for (const keyword of keywords) assert.ok(summary.toLowerCase().includes(keyword), keyword)
+  }
+  const svg = read(magpie.page.icon).replaceAll('\r\n', '\n')
+  assert.equal(magpie.icon, 'data:image/svg+xml;base64,' + Buffer.from(svg).toString('base64'))
+})
+
 test('both languages cover dashboard labels and use the same placeholders', () => {
   const placeholders = value => (value.match(/\{\d+\}/g) || []).sort()
   for (const [key, value] of Object.entries(english)) {

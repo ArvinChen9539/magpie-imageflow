@@ -2,7 +2,7 @@
   "name": "magpie-imageflow",
   "private": true,
   "type": "module",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "repository": "github:ArvinChen9539/magpie-imageflow",
   "homepage": "https://github.com/ArvinChen9539/magpie-imageflow#readme",
   "bugs": "https://github.com/ArvinChen9539/magpie-imageflow/issues",
@@ -33,6 +33,7 @@
   ],
   "magpie": {
     "name": "ImageFlow",
+    "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCIgZmlsbD0ibm9uZSI+CiAgPHBhdGggZD0iTTQgMTggMjMgMjhRMjUgMjkgMjcgMjhMNDQgMTlWMjVMMjcgMzRRMjUgMzUgMjMgMzRMNCAyNFoiIGZpbGw9IiMzMmM5YmIiLz4KICA8cGF0aCBkPSJNNCAyOCAyMyAzOFEyNSAzOSAyNyAzOEw0NCAyOVYzM1E0NCAzNSA0MiAzNkwyNyA0NFEyNSA0NSAyMyA0NEw2IDM1UTQgMzQgNCAzMloiIGZpbGw9IiMxNjdkODkiLz4KICA8cGF0aCBkPSJNNSAxMiAyMiAzUTI0IDIgMjYgM0w0MyAxMlE0NiAxNCA0MyAxNkwyNiAyNVEyNCAyNiAyMiAyNUw1IDE2UTIgMTQgNSAxMloiIGZpbGw9IiMwMDk5ODkiLz4KICA8cGF0aCBkPSJtMTEgMTUgOS01IDUgNyA2LTMgNiAxLTEzIDdaIiBmaWxsPSJ3aGl0ZSIvPgogIDxlbGxpcHNlIGN4PSIyOCIgY3k9IjkuNyIgcng9IjIuOCIgcnk9IjEuOSIgZmlsbD0iI2M2ZmZmMSIvPgo8L3N2Zz4K",
     "hooks": "./visionflow.hooks.mjs",
     "page": {
       "title": "ImageFlow",
@@ -44,8 +45,8 @@
       "icon": "page/icon.svg"
     },
     "summary": {
-      "zh": "统计图片张数、体积与流量，模拟并按需优化历史图片。默认仅观察。",
-      "en": "Measure image counts, size and traffic, with optional optimization. Observe by default."
+      "zh": "图片流量助手（ImageFlow）统计图片张数、体积与流量，分析提示词缓存命中率，支持策略模拟、图片压缩和批量省略历史图片。默认仅观察。",
+      "en": "Track image traffic and prompt cache hits. Compare policies for image compression and batch omission of older images. ImageFlow observes by default."
     },
     "options": {
       "mode": "observe",
